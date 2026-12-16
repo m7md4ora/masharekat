@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e5c3f">
+<title>مشاركات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=6">
+</head>
+<body>
+<main class="wrap">
+
+  <header class="head">
+    <h1>مشاركات</h1>
+    <p>ارفع الشيت اليومي، وهتشوف مشاركات كل دور.</p>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab is-active" id="tabNumbers" type="button">الأرقام</button>
+    <button class="tab" id="tabPeople" type="button">المشاركات</button>
+  </nav>
+
+  <div id="panelNumbers">
+  <section class="card">
+    <h2>قوايم الأدوار</h2>
+    <p class="hint">ارفع التلات قوايم (اسم ورقم في كل سطر). بتتحمّل من جهازك وبتفضل في الصفحة بس.</p>
+    <div class="role-picks">
+      <label class="pick small">
+        <input type="file" id="rolesMasoul" class="sr-only" accept=".txt,.tsv,.csv" aria-label="قايمة مسؤول">
+        <span class="pick-title">مسؤول</span>
+        <span class="pick-sub" id="rolesMasoulName">لسه</span>
+      </label>
+      <label class="pick small">
+        <input type="file" id="rolesMashrou" class="sr-only" accept=".txt,.tsv,.csv" aria-label="قايمة مشروع مسؤول">
+        <span class="pick-title">مشروع مسؤول</span>
+        <span class="pick-sub" id="rolesMashrouName">لسه</span>
+      </label>
+      <label class="pick small">
+        <input type="file" id="rolesAshbal" class="sr-only" accept=".txt,.tsv,.csv" aria-label="قايمة أشبال">
+        <span class="pick-title">أشبال</span>
+        <span class="pick-sub" id="rolesAshbalName">لسه</span>
+      </label>
+    </div>
+    <p class="warn" id="rolesWarn" hidden></p>
+  </section>
+
+  <section class="card">
+    <h2>الشيت اليومي</h2>
+    <p class="hint">نفس ملف الإكسل اللي بيتبعت كل يوم.</p>
+    <label class="pick" id="dailyPick">
+      <input type="file" id="dailyFile" class="sr-only" accept=".xlsx,.xls,.csv" aria-label="الشيت اليومي">
+      <span class="pick-title">اختار الشيت اليومي</span>
+      <span class="pick-sub" id="dailyFileName">لسه مفيش ملف</span>
+    </label>
+  </section>
+
+  <section class="card result" id="dailyResult" hidden>
+    <div class="total">
+      <span class="total-num" id="totalNum">0</span>
+      <span class="total-label">مشاركة</span>
+    </div>
+    <div class="roles" id="roleTiles"></div>
+    <p class="note" id="dailyNote"></p>
+  </section>
+
+  <section class="card">
+    <h2>الشيت الشهري</h2>
+    <p class="hint">ارفع الشيت الشهري، وهيمتلا من نفس الداتا.</p>
+    <label class="pick" id="monthlyPick">
+      <input type="file" id="monthlyFile" class="sr-only" accept=".xlsx,.xlsm" aria-label="الشيت الشهري">
+      <span class="pick-title">اختار الشيت الشهري</span>
+      <span class="pick-sub" id="monthlyFileName">لسه مفيش ملف</span>
+    </label>
+    <p class="warn" id="monthlyWarn" hidden></p>
+  </section>
+
+  <section class="card result" id="monthlyResult" hidden>
+    <div class="month-row" id="monthRow" hidden>
+      <label for="monthSelect">الشهر</label>
+      <select id="monthSelect"></select>
+    </div>
+    <div class="summary" id="monthlySummary"></div>
+    <div class="preview" id="monthlyPreview"></div>
+    <button class="btn" id="monthlyDownload">نزّل الشيت</button>
+  </section>
+  </div>
+
+  <div id="panelPeople" hidden>
+    <section class="card" id="peopleEmpty">
+      <p class="hint">ارفع الشيت اليومي الأول من تاب «الأرقام».</p>
+    </section>
+    <section class="card result" id="peopleCard" hidden>
+      <div class="month-row">
+        <label for="roleFilter">الدور</label>
+        <select id="roleFilter">
+          <option value="all">الكل</option>
+          <option value="masoul">مسؤول</option>
+          <option value="mashrou">مشروع مسؤول</option>
+          <option value="ashbal">أشبال</option>
+          <option value="other">تحت المتابعة</option>
+        </select>
+      </div>
+      <p class="summary" id="peopleSummary"></p>
+      <div class="ptable" id="peopleTable"></div>
+      <button class="btn" id="peopleDownload">نزّل الجدول</button>
+    </section>
+  </div>
+
+  <footer class="foot">
+    كل الحساب على جهازك. مفيش أي بيانات بتترفع أو بتتخزن.
+  </footer>
+
+</main>
+<script src="lib/xlsx.full.min.js"></script>
+<script src="lib/fflate.min.js"></script>
+<script src="app.js?v=6"></script>
+</body>
+</html>
