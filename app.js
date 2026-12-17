@@ -714,6 +714,10 @@
       return (state.roles.masoul.length || 0) + (state.roles.mashrou.length || 0) + (state.roles.ashbal.length || 0);
     }
 
+    function rolesReady() {
+      return !!(state.roles.masoul.length && state.roles.mashrou.length && state.roles.ashbal.length);
+    }
+
     var MONTH_NAMES = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 
     function el(id) { return document.getElementById(id); }
@@ -761,6 +765,27 @@
       if (result.noDate) notes.push('اتخطى ' + result.noDate + ' صف من غير تاريخ.');
       if (!rolesLoadedCount()) notes.push('مفيش قوايم أدوار محمّلة، فكله اتحسب تحت المتابعة.');
       if (result.month) notes.push('الشهر: ' + monthLabel(result.month) + '.');
+      var ready = rolesReady();
+      el('dailyLocked').hidden = ready;
+      el('dailyNumbers').hidden = !ready;
+      if (!ready) {
+        var list = el('lockedList');
+        list.innerHTML = '';
+        [['مسؤول', state.roles.masoul], ['مشروع مسؤول', state.roles.mashrou], ['أشبال', state.roles.ashbal]].forEach(function (pair) {
+          var li = document.createElement('li');
+          var name = document.createElement('span');
+          name.textContent = pair[0];
+          var stateEl = document.createElement('span');
+          var loaded = pair[1].length > 0;
+          stateEl.className = loaded ? 'ok' : 'no';
+          stateEl.textContent = loaded ? 'محمّلة' : 'ناقصة';
+          li.appendChild(name);
+          li.appendChild(stateEl);
+          list.appendChild(li);
+        });
+        notes.unshift('الأرقام دي مش نهائية لحد ما التلات قوايم تتحمّل.');
+      }
+
       el('dailyNote').textContent = notes.join(' ');
       el('dailyResult').hidden = false;
       if (el('panelPeople') && !el('panelPeople').hidden) renderPeople();
@@ -951,6 +976,13 @@
       var empty = el('peopleEmpty'), card = el('peopleCard');
       if (!state.participations || !state.participations.length) {
         empty.hidden = false;
+        empty.textContent = 'ارفع الشيت اليومي الأول من تاب «الأرقام».';
+        card.hidden = true;
+        return;
+      }
+      if (!rolesReady()) {
+        empty.hidden = false;
+        empty.textContent = 'الجدول مقفول لحد ما التلات قوايم تتحمّل من تاب «الأرقام».';
         card.hidden = true;
         return;
       }
@@ -982,6 +1014,7 @@
     el('roleFilter').addEventListener('change', renderPeople);
 
     el('peopleDownload').addEventListener('click', function () {
+      if (!rolesReady()) return;
       var people = M.buildPeopleTable(state.participations || [], el('roleFilter').value);
       if (!people.length) return;
       var rows = [['الاسم', 'الدور', 'الأيام', 'عدد المشاركات']];

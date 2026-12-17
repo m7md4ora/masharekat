@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <main class="wrap">
@@ -58,11 +58,18 @@
   </section>
 
   <section class="card result" id="dailyResult" hidden>
-    <div class="total">
-      <span class="total-num" id="totalNum">0</span>
-      <span class="total-label">مشاركة</span>
+    <div class="locked" id="dailyLocked" hidden>
+      <div class="locked-title">الأرقام مقفولة</div>
+      <p class="locked-sub">لازم التلات قوايم تتحمّل الأول عشان الأرقام تبقى نهائية.</p>
+      <ul class="locked-list" id="lockedList"></ul>
     </div>
-    <div class="roles" id="roleTiles"></div>
+    <div id="dailyNumbers" hidden>
+      <div class="total">
+        <span class="total-num" id="totalNum">0</span>
+        <span class="total-label">مشاركة</span>
+      </div>
+      <div class="roles" id="roleTiles"></div>
+    </div>
     <p class="note" id="dailyNote"></p>
   </section>
 
@@ -116,6 +123,6 @@
 </main>
 <script src="lib/xlsx.full.min.js"></script>
 <script src="lib/fflate.min.js"></script>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

@@ -207,6 +207,36 @@ html, body {
   font-size: 13px;
 }
 
+.locked {
+  text-align: center;
+  padding: 14px 8px 4px;
+}
+.locked-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #8a5a15;
+}
+.locked-sub { margin: 6px 0 12px; font-size: 13px; color: var(--muted); }
+.locked-list {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0;
+  text-align: right;
+  display: inline-block;
+  min-width: 220px;
+}
+.locked-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 14px;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.locked-list li:last-child { border-bottom: 0; }
+.locked-list .ok { color: var(--green); font-weight: 700; }
+.locked-list .no { color: #b04a2f; font-weight: 700; }
+
 .month-row {
   display: flex;
   align-items: center;
